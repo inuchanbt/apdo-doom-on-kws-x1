@@ -10,6 +10,12 @@ Choose the [PC-connected wide E1M1 release](https://github.com/inuchanbt/apdo-do
 
 Release source is on each matching tag; `main` retains the earlier baseline.
 
+[Watch KWS-X1 and KM003C running DOOM together — 60 seconds · MP4 · 6.9 MB](docs/videos/apdo-doom-on-kws-x1-and-km003c.mp4).
+The video shows the PC-connected wide KWS-X1 variant alongside the
+[KM003C port](https://github.com/inuchanbt/apdo-doom-on-km003c). Both meters run
+the game and render on their own MCUs; the PC supplies controls to both and game
+data to the KWS-X1.
+
 **The KOWSI KWS-X1 USB-C power meter runs DOOM.** This port executes a low-memory DOOM engine and renders Freedoom's E1M1 on the meter's HC32F460. A USB-connected PC supplies game assets that do not fit on the device.
 
 The game runs on the meter. **A PC connection is required during play.** The current version uses the physical buttons; browser controls and a PC video preview have not been implemented.

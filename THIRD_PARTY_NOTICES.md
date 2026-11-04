@@ -16,3 +16,8 @@ The existing root [LICENSE](LICENSE) is MIT. It applies to documentation, projec
 The HC32 HAL/PAC, Embassy, and other Rust dependencies keep their own upstream terms. `locks/board.Cargo.lock` fixes dependency revisions. Dependency source remains in ignored local checkouts rather than being relicensed by this project. A complete redistribution must preserve the corresponding upstream notices and satisfy the terms of the combined firmware.
 
 Manufacturer X1C files, vendor update executables, bootloader dumps, calibration data, recovery backups, and compiled firmware are not included in this source repository.
+
+The supplied hardware demonstration video under `docs/videos/` shows KWS-X1 and
+KM003C running Freedoom. Original recording rights remain with the recording's
+owner; the source-code MIT license grants no additional rights in the recording.
+Freedoom artwork retains its BSD notices and credits under `notices/freedoom-0.13.0/`.

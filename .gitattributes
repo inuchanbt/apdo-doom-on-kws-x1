@@ -6,3 +6,4 @@
 *.zip binary
 # Unified-diff context lines contain significant single spaces.
 *.patch -whitespace
+*.mp4 binary
