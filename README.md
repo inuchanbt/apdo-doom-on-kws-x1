@@ -2,11 +2,15 @@
 
 [English](README.md) · [日本語](README.ja.md)
 
+**PC release v8 — shared USB identity (2026-11-11):** the PC variant now uses shared CDC ID `16c0:05e1` with complete manufacturer/product matching, following the same shared-ID policy as T3P/KM003C. Update firmware and PC server together; the new server also supports known legacy builds. The new identity was installed through the original vendor OTA tool and confirmed on one directly connected Bootloader V1.1 unit: enumeration, display, physical/PC controls, preview and rotation pass, with no user-perceived slowdown. The standalone mini image is unchanged; older release files remain available as historical versions. See [USB identity and migration](docs/USB-IDENTITY.md).
+
 ## Firmware downloads and risks
+
+**PC v8 needs both the firmware and [pc-runtime.zip](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/download/pc-wide-v8/pc-runtime.zip).** The ZIP supplies the PC server, Web controller and matching E1M1 assets. Extract it, install Python 3.12 and `requirements.txt`, then run `./scripts/play.ps1`. Keep the server running during play. Older server ZIPs cannot discover the new USB ID.
 
 **Experimental, unofficial firmware: flashing can leave the meter unbootable, and recovery is not guaranteed.** The stock measurement/PD/QC application is replaced. Electrical passthrough and protection behavior are not qualified; use only the required power/data connection, with other equipment disconnected. Hardware damage is possible. Stock restoration, full calibration/loader recovery and long-duration stability are unverified. Use at your own risk, without warranty; only one Bootloader V1.1 device was tested.
 
-Choose the [PC-connected wide E1M1 release](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v7r2) or [power-only standalone wide mini release](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/standalone-wide-v3). Each provides an `.X1C`, checksums, instructions, notices and corresponding source. **Read [the full risks and vendor OTA instructions](docs/FIRMWARE.md) before updating.** Both release images were installed with **KWS-X1 OTA Tool V1.0**, directly connected to the PC, and their startup logo/game operation were confirmed on the same Bootloader V1.1 unit. See the [OTA validation record](docs/validation/vendor-ota-banner.json).
+Choose the [PC-connected wide E1M1 release](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v8) or [power-only standalone wide mini release](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/standalone-wide-v3). Each provides an `.X1C`, checksums, instructions, notices and corresponding source. **Read [the full risks and vendor OTA instructions](docs/FIRMWARE.md) before updating.** PC v8 passed direct-PC vendor OTA, new-ID and game/control checks on one Bootloader V1.1 unit; see its [hardware validation record](docs/validation/usb-cdc-identity.json). The unchanged standalone v3 retains its [earlier OTA confirmation](docs/validation/vendor-ota-banner.json).
 
 Release source is on each matching tag; `main` retains the earlier baseline.
 

@@ -6,9 +6,11 @@
 
 ## 版の選択
 
+**PC版v8は共有CDC用ID `16c0:05e1`を使用します。ファームと同じリリースの`pc-runtime.zip`を両方ダウンロードしてください。** ZIPにはPC素材サーバー・Web操作画面・対応E1M1素材・Windows用USB記述子ヘルパーが入り、コンパイラーや専用USBドライバーは不要です。古いサーバーZIPは新IDを検出できません。更新版サーバーは既知の旧`c0de:d00d`版も認識します。[USB識別情報と移行](USB-IDENTITY.md)も参照してください。
+
 | リリース | ファイル | プレイ中に必要なもの |
 | --- | --- | --- |
-| [PC接続ワイドE1M1 v7r2](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v7r2) | `kws-x1-doom-wide-v7r2.X1C` | データ対応USB接続と、動作中のPC素材・操作サーバー。 |
+| [PC接続ワイドE1M1 v8](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v8) | `kws-x1-doom-cdc-identity-v8.X1C` | データ対応USB接続と、動作中のPC素材・操作サーバー。 |
 | [完全単体ワイドミニ v3](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/standalone-wide-v3) | `kws-x1-mini-wide-v3.X1C` | 電源だけ。素材は本体内蔵。敵2体の小型専用マップで、Web操作はありません。 |
 
 どちらも240×135液晶全体を使い、自然な比率で横の画角を約106度に広げます。音声・セーブ・対応済みのマップ遷移はありません。確認台数が限られるため、**プレリリース**として公開します。
@@ -30,7 +32,7 @@
 PowerShellでハッシュを計算し、そのリリースの`SHA256SUMS`と照合してください。
 
 ```powershell
-Get-FileHash -LiteralPath .\kws-x1-doom-wide-v7r2.X1C -Algorithm SHA256
+Get-FileHash -LiteralPath .\kws-x1-doom-cdc-identity-v8.X1C -Algorithm SHA256
 # 単体版は kws-x1-mini-wide-v3.X1C に置き換えます。
 ```
 
@@ -41,7 +43,7 @@ Get-FileHash -LiteralPath .\kws-x1-doom-wide-v7r2.X1C -Algorithm SHA256
 手元の **`KWS-X1 OTA 英文版.exe`** を使います。画面タイトルは **KWS-X1 OTA Tool V1.0**です。メーカー製ツールと純正ファームは再配布しません。ファイル名だけでは真正性を確認できないため、信頼できる入手先を利用してください。
 
 1. ゲームの素材・操作サーバーと、他のUSBツールを停止します。接続するKWS-X1は1台だけにします。
-2. 本体を抜き、**Back＋OK**を押しながら、ハブを使わずデータ対応USBケーブルで**PCへ直接接続**します。本体画面の **Bootloader V1.1** を確認します。今回のPC版はハブ経由の試行で最終照合に失敗し、ユーザーが直結へ変えた後、同じファイルで更新成功しました。ハブだけが原因と断定する検証や、すべての直結構成での動作保証ではありません。
+2. 本体を抜き、**Back＋OK**を押しながら、ハブを使わずデータ対応USBケーブルで**PCへ直接接続**します。本体画面の **Bootloader V1.1** を確認します。以前のv7r2ではハブ経由で最終照合に失敗し、直結へ変更すると同じ旧版ファイルで成功しました。v8は直結で更新成功しています。ハブだけが原因と断定する検証や、すべての直結構成での動作保証ではありません。
 3. OTAツールを開き、`Connected to KWS-X1!`、`KWS-X1:Entered OTA mode!`を待ちます。
 4. 左のファイル選択ボタン（英語版でも`浏览文件`と表示）で、照合済みの`.X1C`を選びます。ファイル名とサイズを確認します。
 5. 右の送信ボタン`发送文件`を押します。書き込み中と、上位アプリ領域を展開する**初回起動中も電源・USBを抜かないでください**。最終的な`Upgrade successful!`と`KWS-X1:Write completed.Restart!`を待ち、成功ダイアログを閉じます。途中の進捗表示だけで成功と判断しないでください。
@@ -51,11 +53,13 @@ Get-FileHash -LiteralPath .\kws-x1-doom-wide-v7r2.X1C -Algorithm SHA256
 
 ## 確認対象ファイルとソース
 
-以下の2ファイルは、同じBootloader V1.1の1台で、PC直結・**KWS-X1 OTA Tool V1.0**による更新を確認済みです。どちらも`Upgrade successful!`と`KWS-X1:Write completed.Restart!`を表示しました。PC版のロゴ・全幅画面・本体／PC操作、単体版のロゴ・ゲーム・本体操作と電源だけでの再接続もユーザー確認済みです。[OTA検証記録](validation/vendor-ota-banner.json)を参照してください。純正復帰・長時間安定性・独立した全フラッシュ読み戻しの検証ではありません。
+**PC版v8（2026-11-11）:** Bootloader V1.1の1台で、PC直結・**KWS-X1 OTA Tool V1.0**による更新を確認済みです。新IDの認識と英語USB記述子の照合、短押し20/20回、操作・映像・回転の確認を通過し、ロゴ・全幅画面／HUD・本体／PC操作もユーザー確認済みです。体感上の速度低下もないとの確認を得ています。[v8実機検証記録](validation/usb-cdc-identity.json)を参照してください。
+
+**単体版v3（2026-10-31）:** 以前公開した電源だけで動くファイルです。純正OTA更新と表示・操作・電源だけでの再接続の確認は[当時のOTA記録](validation/vendor-ota-banner.json)に残しています。いずれも純正復帰・長時間安定性・独立した全フラッシュ読み戻しの検証ではありません。
 
 | ファイル | SHA-256 |
 | --- | --- |
-| PCワイド v7r2 | `dd8fb79765193f8ae55286d20730f6b2e936b994141f9ba7efabc0464ad67c18` |
+| PCワイド v8 | `ea3826aea3576ec1106592572115f1b10acf32cfa11e7f246f3c8f19dcb9a3ad` |
 | 単体ワイド v3 | `acc8b85c2ec24a51b43a9348eac16ab68fda019c512fb74537a577dc15285d4f` |
 
-リリースの`corresponding-source.zip`には、タグに対応するプロジェクト、準備済みの基板・エンジンソース、固定版doomgeneric、生成入力、依存コードと各ライセンス表示を収録します。[ビルド手順](BUILD.md)、[単体版の説明](https://github.com/inuchanbt/apdo-doom-on-kws-x1/tree/standalone-wide-v3/standalone/README.md)、[第三者のライセンス](../THIRD_PARTY_NOTICES.md)と同梱GPL本文も確認してください。再配布時に商用DOOMの素材へ置き換えないでください。
+リリースの`corresponding-source.zip`には、タグに対応するプロジェクト、準備済みの基板・エンジンソース、固定版doomgeneric、生成入力、依存コードと各ライセンス表示を収録します。[ビルド手順](https://github.com/inuchanbt/apdo-doom-on-kws-x1/blob/pc-wide-v8/docs/BUILD.md)、[単体版の説明](https://github.com/inuchanbt/apdo-doom-on-kws-x1/tree/standalone-wide-v3/standalone/README.md)、[第三者のライセンス](../THIRD_PARTY_NOTICES.md)と同梱GPL本文も確認してください。再配布時に商用DOOMの素材へ置き換えないでください。

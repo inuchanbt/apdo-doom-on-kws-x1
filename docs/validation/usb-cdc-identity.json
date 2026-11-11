@@ -1,0 +1,111 @@
+{
+  "recorded_date": "2026-11-11",
+  "status": "installed through vendor OTA and hardware/user-confirmed on one directly connected Bootloader V1.1 unit",
+  "source_base_commit": "ee307d8",
+  "usb": {
+    "vid": "16c0",
+    "pid": "05e1",
+    "class": "CDC-ACM",
+    "manufacturer": "usb.pd.epr.240w@gmail.com",
+    "product": "KWS-X1 DOOM",
+    "serial": "KWSX1DOOM05",
+    "language": "0409",
+    "application_protocol": 5,
+    "host_only_legacy_identity": "c0de:d00d with exact known protocol serials"
+  },
+  "host_checks": {
+    "exact_complete_manufacturer_product_and_serial": true,
+    "automatic_and_explicit_com_selection": true,
+    "recheck_before_serial_open": true,
+    "windows_actual_0409_descriptors_via_parent_hub": true,
+    "driver_registry_manufacturer_not_trusted": true,
+    "windows_native_descriptor_read_hardware_verified": true
+  },
+  "offline": {
+    "python_controller_and_identity_tests": 24,
+    "rust_optimization_mapper_tests": 16,
+    "real_engine_gameplay_frames": 140,
+    "all_2737_asset_pages_decode_exactly": true,
+    "container_regressions": 9,
+    "image_decompression_and_flash_bounds_audit": "pass",
+    "flasher_dry_run": "pass",
+    "expected_irq_lines": [
+      4,
+      31,
+      38,
+      39,
+      86,
+      87,
+      88
+    ]
+  },
+  "image": {
+    "path": "artifacts/kws-x1-doom-cdc-identity-v8.X1C",
+    "bytes": 210498,
+    "sha256": "ea3826aea3576ec1106592572115f1b10acf32cfa11e7f246f3c8f19dcb9a3ad",
+    "main_bytes": 184140,
+    "upper_bytes": 150944,
+    "upper_unused_bytes": 12896,
+    "update_unused_content_bytes": 885
+  },
+  "hardware": {
+    "new_identity_enumeration_verified": true,
+    "gameplay_or_preview_verified_with_new_identity": true,
+    "device_flashed": true,
+    "device_count": 1,
+    "connection": "direct PC USB, as reported by user",
+    "bootloader": "V1.1, as reported by user",
+    "vendor_ota_tool": "KWS-X1 OTA Tool V1.0",
+    "vendor_ota_messages": [
+      "Upgrade successful!",
+      "Send complete!",
+      "KWS-X1:Write completed.Restart!"
+    ],
+    "enumeration": {
+      "port": "COM16",
+      "vid": "16c0",
+      "pid": "05e1",
+      "registry_manufacturer": "Microsoft",
+      "usb_manufacturer": "usb.pd.epr.240w@gmail.com",
+      "usb_product": "KWS-X1 DOOM",
+      "usb_serial": "KWSX1DOOM05",
+      "protocol": 5
+    },
+    "explicit_com_selection_and_preopen_recheck": "pass on COM16 with case-insensitive exact COM selection",
+    "user_visual_browser_and_physical_controls": "user confirmed startup logo, full-width scene/HUD, physical buttons, PC controls, preview and rotation all normal",
+    "native_api_checks": {
+      "esc_taps_sent": 20,
+      "menu_toggles_acknowledged": 20,
+      "press_ms": 10,
+      "command_to_native_menu_delay_ms_range": [
+        187,
+        438
+      ],
+      "forward_left_right_fire_use": "all acknowledged by native applied-input telemetry and then released",
+      "rotation_acknowledged_degrees": [
+        180,
+        0
+      ],
+      "crc_validated_preview_dimensions": [
+        160,
+        90
+      ],
+      "scene_bmp_sha256": "bac55e3a3950ab31e51ab8f94c118bb9daf314580728c81965e6002cdf2fda53",
+      "final_bmp_sha256": "e07761992713f8f8392b461e539e61ec43a1f29a657f7eab9f401a9faccd449a",
+      "untouched_stack_bytes_reported_after_checks": 17712,
+      "final_menu_active": false,
+      "final_applied_buttons": 0,
+      "final_preview_enabled": true
+    },
+    "initial_compatible_applications_present_before_update": 0,
+    "enumerated_new_id_applications_after_update": 1,
+    "user_perceived_performance": "user reported no noticeable slowdown; qualitative feedback, not a controlled FPS comparison"
+  },
+  "scope": "One directly connected Bootloader V1.1 device: original vendor OTA acceptance/restart, actual English/US descriptors via Windows parent hub, native gameplay telemetry, input/release, CRC preview and rotation acknowledgements, plus user confirmation of physical display/buttons, browser controls/preview/rotation and no perceived slowdown. Input delay sample is API-to-native acknowledgement, not browser-event timing. No controlled performance/endurance qualification, stock restoration or independent full flash readback. Existing release assets remain unchanged.",
+  "release": {
+    "tag": "pc-wide-v8",
+    "firmware_asset": "kws-x1-doom-cdc-identity-v8.X1C",
+    "runtime_asset": "pc-runtime.zip",
+    "source_asset": "corresponding-source.zip"
+  }
+}
