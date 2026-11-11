@@ -6,11 +6,11 @@ use crate::stream;
 pub async fn task() {
     static RX: static_cell::StaticCell<[u8; 256]> = static_cell::StaticCell::new();
     let (driver, _route) = unsafe { crate::usb::driver(RX.init([0; 256])) };
-    // Development identity only; no claim of an allocated production PID.
-    let mut config = embassy_usb::Config::new(0xc0de, 0xd00d);
-    config.manufacturer = Some("APDO experiment");
-    config.product = Some("KWS-X1 native DOOM data link");
-    config.serial_number = Some("KWSX1DOOM05");
+    // Shared CDC-ACM identity: host matching includes both complete strings.
+    let mut config = embassy_usb::Config::new(crate::usb_identity::VID, crate::usb_identity::PID);
+    config.manufacturer = Some(crate::usb_identity::MANUFACTURER);
+    config.product = Some(crate::usb_identity::PRODUCT);
+    config.serial_number = Some(crate::usb_identity::SERIAL);
     let mut cfg = [0; 256];
     let mut bos = [0; 256];
     let mut control = [0; 64];

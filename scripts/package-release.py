@@ -48,9 +48,22 @@ def main():
         parser.error('Use a simple release tag')
     assert not git(ROOT,'status','--porcelain').strip(),'Commit source and docs before packaging'
     mini=args.variant=='mini'
-    version='kws-x1-mini-wide-v3' if mini else 'kws-x1-doom-wide-v7r2'
-    image=ROOT/('artifacts/mini' if mini else 'artifacts')/(version+'.X1C')
-    expected='acc8b85c2ec24a51b43a9348eac16ab68fda019c512fb74537a577dc15285d4f' if mini else 'dd8fb79765193f8ae55286d20730f6b2e936b994141f9ba7efabc0464ad67c18'
+    validation=None
+    if mini:
+        assert args.tag=='standalone-wide-v3','Use the verified standalone release tag'
+        image=ROOT/'artifacts/mini/kws-x1-mini-wide-v3.X1C'
+        expected='acc8b85c2ec24a51b43a9348eac16ab68fda019c512fb74537a577dc15285d4f'
+    else:
+        validation=json.loads((ROOT/'docs/validation/usb-cdc-identity.json').read_text(encoding='utf-8'))
+        assert args.tag=='pc-wide-v8','Use the verified new-ID PC release tag'
+        assert validation['hardware']['device_flashed'] and validation['hardware']['new_identity_enumeration_verified']
+        assert validation['hardware']['gameplay_or_preview_verified_with_new_identity']
+        assert validation['host_checks']['windows_native_descriptor_read_hardware_verified']
+        assert validation['hardware']['native_api_checks']['menu_toggles_acknowledged']==20
+        image=ROOT/validation['image']['path']
+        expected=validation['image']['sha256']
+        assert expected=='ea3826aea3576ec1106592572115f1b10acf32cfa11e7f246f3c8f19dcb9a3ad','Use the exact hardware-tested PC image'
+        assert image.stat().st_size==validation['image']['bytes']
     assert digest(image)==expected,'Unexpected firmware image'
     out=ROOT/'artifacts/releases'/args.tag
     out.mkdir(parents=True,exist_ok=False)
@@ -61,8 +74,12 @@ def main():
     commit=git(ROOT,'rev-parse','HEAD').decode().strip()
     metadata=json.loads(args.metadata.read_text(encoding='utf-8-sig'))
     packages=[p for p in metadata['packages'] if p.get('source')]
+    print(f'Packaging {image.name}, tagged project and {len(packages)} dependency sources',flush=True)
     manifest={'tag':args.tag,'source_commit':commit,'firmware_sha256':expected,'variant':args.variant,
               'packages':[{'name':p['name'],'version':p['version'],'source':p['source']} for p in packages]}
+    if validation is not None:
+        manifest['usb_identity']=validation['usb']
+        manifest['hardware_validation']='project/docs/validation/usb-cdc-identity.json'
     with zipfile.ZipFile(out/'corresponding-source.zip','w',zipfile.ZIP_DEFLATED,strict_timestamps=False) as archive:
         with zipfile.ZipFile(io.BytesIO(git(ROOT,'archive','--format=zip','HEAD'))) as project:
             for name in project.namelist():
@@ -113,8 +130,9 @@ def main():
             'Keep COPYING and all original per-file notices. No manufacturer firmware, updater executable, bootloader, '
             'calibration dump, credentials or local machine configuration is included.\n')
     if not mini:
+        print('Packaging matching PC server and E1M1 assets',flush=True)
         with zipfile.ZipFile(out/'pc-runtime.zip','w',zipfile.ZIP_DEFLATED,strict_timestamps=False) as archive:
-            for name in ('scripts/play.ps1','scripts/env.ps1','scripts/pc-controller.py','scripts/usb_link.py','scripts/block_codec.py','requirements.txt'):
+            for name in ('scripts/play.ps1','scripts/env.ps1','scripts/pc-controller.py','scripts/usb_link.py','scripts/usb_identity.py','scripts/usb_windows.py','scripts/block_codec.py','requirements.txt'):
                 archive.write(ROOT/name,name)
             tree(archive,ROOT/'web','web')
             tree(archive,ROOT/'docs','docs')
@@ -122,6 +140,7 @@ def main():
             archive.write(ROOT/'SOURCE_LOCK.json','SOURCE_LOCK.json')
             archive.write(engine/'build/packs/E1M1/DOOM.DAT','vendor/dmc100-doom/build/packs/E1M1/DOOM.DAT')
             notice_files(archive)
+    print('Validating ZIP contents and generating checksums',flush=True)
     for path in out.glob('*.zip'):
         with zipfile.ZipFile(path) as archive:
             assert archive.testzip() is None,path

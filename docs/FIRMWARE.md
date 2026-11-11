@@ -6,9 +6,11 @@ These are experimental, unofficial game firmwares for **KOWSI KWS-X1**, tested o
 
 ## Choose a firmware
 
+**PC v8 uses shared CDC ID `16c0:05e1`. Download its matching `pc-runtime.zip` together with the firmware.** The ZIP contains the PC asset server, browser controller, exact E1M1 pack and Windows USB descriptor helper; no compiler or custom USB driver is required. Older runtime ZIPs cannot discover the new ID. The new runtime also recognizes known legacy `c0de:d00d` applications. See [USB identity and migration](USB-IDENTITY.md).
+
 | Release | Image | During play |
 | --- | --- | --- |
-| [PC-connected wide E1M1 v7r2](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v7r2) | `kws-x1-doom-wide-v7r2.X1C` | A data-capable USB connection and the PC asset/controller server must remain running. |
+| [PC-connected wide E1M1 v8](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v8) | `kws-x1-doom-cdc-identity-v8.X1C` | A data-capable USB connection and the PC asset/controller server must remain running. |
 | [Standalone wide mini v3](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/standalone-wide-v3) | `kws-x1-mini-wide-v3.X1C` | Power only; assets are internal. Small custom arena with two enemies, no Web controls. |
 
 Both use the full 240×135 LCD with natural proportions and approximately 106° horizontal FOV. Neither includes sound, saves or supported map progression. Releases are marked **prerelease** because testing is limited to one unit.
@@ -30,7 +32,7 @@ Download the selected `.X1C`, its release's `SHA256SUMS`, the English/Japanese i
 Use PowerShell to check the image against the entry in the release's `SHA256SUMS`:
 
 ```powershell
-Get-FileHash -LiteralPath .\kws-x1-doom-wide-v7r2.X1C -Algorithm SHA256
+Get-FileHash -LiteralPath .\kws-x1-doom-cdc-identity-v8.X1C -Algorithm SHA256
 # For standalone, substitute kws-x1-mini-wide-v3.X1C.
 ```
 
@@ -41,7 +43,7 @@ Checksums detect changed downloads; they do not prove that a firmware is safe or
 Use your own copy of **`KWS-X1 OTA 英文版.exe`**, whose window title is **KWS-X1 OTA Tool V1.0**. The manufacturer executable and stock firmware are not redistributed here. A supplied filename is not proof of authenticity; obtain them from a source you trust.
 
 1. Stop the game controller/asset server and other USB tools. Connect only one KWS-X1.
-2. Unplug the meter, hold **Back + OK**, and reconnect it **directly to the PC**, using a data-capable USB cable without a hub. Check that its screen says **Bootloader V1.1**. A hub-connected attempt failed final verification during this release's test; the same PC image subsequently succeeded after the user changed to a direct connection. This does not isolate the hub as the sole cause or guarantee every direct connection.
+2. Unplug the meter, hold **Back + OK**, and reconnect it **directly to the PC**, using a data-capable USB cable without a hub. Check that its screen says **Bootloader V1.1**. In an earlier v7r2 test, a hub-connected attempt failed final verification; that same historical image succeeded after changing to a direct connection. The v8 test used direct USB and succeeded. This does not isolate the hub as the sole cause or guarantee every direct connection.
 3. Open the OTA tool. Wait for `Connected to KWS-X1!` and `KWS-X1:Entered OTA mode!`.
 4. Click the left **Browse** button (this English tool still labels it `浏览文件`), and select the exact verified `.X1C`. Check the filename and file size before continuing.
 5. Click the right **Send** button (`发送文件`). Keep the cable and power connected throughout writing **and the first boot**, which installs the upper application region. Wait for final `Upgrade successful!` and `KWS-X1:Write completed.Restart!`, then close the success dialog. Do not treat a stalled progress bar or a partial transfer as success.
@@ -51,11 +53,13 @@ If a timeout or verification error remains without a final success message, do n
 
 ## Exact tested images and source
 
-Both exact images below were installed with **KWS-X1 OTA Tool V1.0** through a direct PC connection on one Bootloader V1.1 unit. The tool showed `Upgrade successful!` and `KWS-X1:Write completed.Restart!` for both. The user confirmed the PC logo/full-width display/local and PC controls, and the standalone logo/game/local controls after a power-only reconnection. See the [OTA evidence](validation/vendor-ota-banner.json). This is not stock-restoration, endurance or independent full flash-readback verification.
+**PC v8 (2026-11-11):** installed with **KWS-X1 OTA Tool V1.0** over direct USB on one Bootloader V1.1 unit. New-ID enumeration and actual English/US descriptor matching, 20/20 short taps, controls, preview and rotation passed. The user confirmed the logo, full-width display/HUD, physical/PC controls, preview and rotation, with no perceived slowdown. See [v8 hardware evidence](validation/usb-cdc-identity.json).
+
+**Standalone v3 (2026-10-31):** the previously published power-only image retains its original vendor-OTA, display/control and power-only reconnection confirmation. See [its historical OTA evidence](validation/vendor-ota-banner.json). Neither record establishes stock restoration, endurance or independent full flash readback.
 
 | Image | SHA-256 |
 | --- | --- |
-| PC wide v7r2 | `dd8fb79765193f8ae55286d20730f6b2e936b994141f9ba7efabc0464ad67c18` |
+| PC wide v8 | `ea3826aea3576ec1106592572115f1b10acf32cfa11e7f246f3c8f19dcb9a3ad` |
 | Standalone wide v3 | `acc8b85c2ec24a51b43a9348eac16ab68fda019c512fb74537a577dc15285d4f` |
 
 The release's `corresponding-source.zip` supplies the tagged project source, prepared board/engine sources, pinned doomgeneric source, generated inputs and dependency source with their notices. See [BUILD.md](BUILD.md), [standalone instructions](https://github.com/inuchanbt/apdo-doom-on-kws-x1/tree/standalone-wide-v3/standalone/README.md), [third-party notices](../THIRD_PARTY_NOTICES.md) and the included GPL text. Do not substitute commercial DOOM assets when redistributing these images.

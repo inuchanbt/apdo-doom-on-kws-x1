@@ -141,14 +141,14 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):usb_link.receive_image(Invalid(),7)
     def test_fragmented_asset_control_and_preview_share_one_port(self):
         stop=threading.Event();port=FakePort(stop);images=[];frames=[]
-        with patch('serial.Serial',return_value=port):
+        with patch('serial.Serial',return_value=port), patch('usb_link.validate_port'):
             usb_link.serve('TEST',bytes(1024),4,None,control=lambda _:dict(buttons=2,events=[2,0],preview=True),
                 on_frame=frames.append,on_image=images.append,stop=stop)
         self.assertEqual(len(port.writes),3);self.assertEqual(frames[0]['frame'],2)
         self.assertEqual(images[0]['pixels'][:2],b'\0\xf8')
     def test_v5_rotation_and_capture_share_one_fragmented_stream(self):
         stop=threading.Event();port=FakePort(stop,5);frames=[]
-        with patch('serial.Serial',return_value=port):
+        with patch('serial.Serial',return_value=port), patch('usb_link.validate_port'):
             usb_link.serve('TEST',bytes(1024),5,None,control=lambda _:dict(rotation=180,preview=True),on_frame=frames.append,stop=stop)
         self.assertEqual(frames[0]['rotation'],180)
         for kwargs in ({'rotation':180},{'rotation':90,'version':5},{'rotation':True,'version':5}):

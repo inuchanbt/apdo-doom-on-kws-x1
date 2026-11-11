@@ -11,6 +11,7 @@ mod codec;
 mod page_cache;
 mod pinned_assets;
 mod usb_service;
+mod usb_identity;
 mod control;
 mod remote;
 mod preview;

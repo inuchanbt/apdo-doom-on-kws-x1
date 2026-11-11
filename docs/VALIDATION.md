@@ -132,6 +132,14 @@ Both images were then installed using the manufacturer's **KWS-X1 OTA Tool V1.0*
 
 The standalone wide v3 update then succeeded through the same vendor tool and direct connection, with the PC asset server stopped. The user confirmed its startup logo, game display and local controls, including a power-only reconnection without the server. Current image hashes, linked sizes and the updater hash are in [vendor-ota-banner.json](validation/vendor-ota-banner.json). Earlier v7r1 and mini v2 timing/flasher records remain historical; these banner builds have no new controlled FPS or endurance measurement. Neither update proves stock restoration or independent full flash readback.
 
+## Shared CDC identity hardware check (2026-11-11)
+
+The source update replaces the development application ID with Objective Development's shared CDC-ACM `16c0:05e1`, complete manufacturer/product matching and a host-only legacy path. The new image SHA-256 is `ea3826aea3576ec1106592572115f1b10acf32cfa11e7f246f3c8f19dcb9a3ad`. All 24 Python controller/identity tests, 16 Rust optimization/mapper tests, real engine/input/cache/codec checks and nine container regressions pass; the image passed exact decompression/layout audit and flasher dry-run.
+
+On one directly connected Bootloader V1.1 unit, the original **KWS-X1 OTA Tool V1.0** reported `Upgrade successful!` and `KWS-X1:Write completed.Restart!`. Windows enumerated `16c0:05e1` on COM16. Its COM driver manufacturer label was Microsoft, but standard English/US descriptor reads through the parent hub returned `usb.pd.epr.240w@gmail.com`, `KWS-X1 DOOM` and `KWSX1DOOM05`. Automatic and explicit COM selection plus the pre-open recheck passed.
+
+Native telemetry acknowledged 20/20 10 ms menu taps, forward/turn/fire/use and release, CRC-checked 160×90 captures, and 180°/0° rotation. Observed API-to-menu delays were 187–438 ms. Checks ended with menu closed, applied inputs zero and preview enabled; reported untouched stack after checks was 17,712 bytes. The user confirmed the startup logo, full-width display/HUD, physical buttons, PC controls, preview and rotation all normal, with no noticeable slowdown. This is qualitative performance feedback, not a new controlled FPS measurement. See [USB identity details](USB-IDENTITY.md) and [curated hardware evidence](validation/usb-cdc-identity.json). Existing release assets and their historical checksums remain unchanged; no stock restoration, endurance test or independent full flash readback was performed.
+
 ## Limits
 
 - No independent complete application/upper-flash readback was performed.

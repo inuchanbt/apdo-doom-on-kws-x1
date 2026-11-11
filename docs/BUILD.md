@@ -1,5 +1,7 @@
 # Build and source reconstruction
 
+Current PC source builds use shared CDC identity `16c0:05e1` and exact manufacturer/product matching. Update the PC server together with the firmware; see [USB identity and migration](USB-IDENTITY.md). The standalone mini application still initializes no USB data interface. These source changes do not replace previously published firmware/runtime files. The new identity passed direct-PC vendor OTA, enumeration, controls, preview and rotation checks on one Bootloader V1.1 unit; see the USB identity validation record.
+
 The supported, tested workflow is Windows with PowerShell, Python 3.12, Rust's `stable-x86_64-pc-windows-gnu` toolchain, and LLVM-MinGW. The experiment used Rust 1.99.1 and LLVM-MinGW 20261020 UCRT x86_64. Those are recorded tool versions, not a claim that every newer or older toolchain works.
 
 ## 1. Install tools

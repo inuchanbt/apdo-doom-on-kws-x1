@@ -11,7 +11,7 @@ try {
         & $env:KWS_PYTHON $taskTest
         if ($LASTEXITCODE) { throw "Failed: $taskTest" }
     }
-    & $env:KWS_PYTHON -m unittest discover -s tests -p test_pc_controller.py -v
+    & $env:KWS_PYTHON -m unittest discover -s tests -p 'test_*.py' -v
     if ($LASTEXITCODE) { throw 'PC controller tests failed' }
     & $env:KWS_PYTHON scripts\profile-cache.py | Set-Content artifacts\cache-comparison.log -Encoding utf8
     if ($LASTEXITCODE) { throw 'Engine access trace failed' }

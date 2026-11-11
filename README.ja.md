@@ -2,13 +2,17 @@
 
 [English](README.md) · [日本語](README.ja.md)
 
+**PC版v8公開 — USB識別情報の更新（2026-11-11）:** PC版を共有CDC用ID `16c0:05e1`へ移し、T3P／KM003Cと同じ共有ID方針で製造者・製品名を完全一致照合します。ファームとPCサーバーを併せて更新してください。更新版サーバーは既知の旧版にも対応します。PC直結・純正OTAで新ID版へ更新し、Bootloader V1.1の1台で認識・表示・本体／PC操作・映像・回転を確認済みです。体感上の速度低下もないとのユーザー確認を得ています。単体ミニ版は同じファイルを維持し、旧リリースも過去の版として残します。[詳細](docs/USB-IDENTITY.md)を参照してください。
+
 ## ファームウェア公開とリスク
+
+**PC版v8はファームと[pc-runtime.zip](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/download/pc-wide-v8/pc-runtime.zip)の両方が必要です。** ZIPにPCサーバー・Web操作画面・対応E1M1素材が入っています。展開先でPython 3.12と`requirements.txt`を用意し、`./scripts/play.ps1`を実行して、プレイ中も動かし続けてください。古いサーバーZIPでは新IDを認識できません。
 
 **非公式・実験用です。更新で起動不能になる可能性があり、復旧は保証できません。** 純正の計測・PD/QCアプリを置き換えます。電気的な通過動作や保護機能は検証していないため、必要な電源・データ接続だけにし、他の機器は接続しないでください。ハードウェアが損傷する可能性があります。純正復帰、校正値・ローダーの完全復旧、長時間安定性は未検証です。無保証・自己責任での使用となり、確認対象はBootloader V1.1の1台だけです。
 
-[PC接続ワイドE1M1版](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v7r2)と[電源だけで動く単体ワイドミニ版](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/standalone-wide-v3)を選べます。各リリースに`.X1C`・チェックサム・手順・ライセンス・対応ソースを添付します。**更新前に[リスクの詳細と純正OTA手順](docs/FIRMWARE.ja.md)を読んでください。** 2種類ともPC直結・**KWS-X1 OTA Tool V1.0**で更新し、同じBootloader V1.1の1台で起動ロゴ・ゲーム動作を確認済みです。[OTA検証記録](docs/validation/vendor-ota-banner.json)も公開しています。
+[PC接続ワイドE1M1版](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/pc-wide-v8)と[電源だけで動く単体ワイドミニ版](https://github.com/inuchanbt/apdo-doom-on-kws-x1/releases/tag/standalone-wide-v3)を選べます。各リリースに`.X1C`・チェックサム・手順・ライセンス・対応ソースを添付します。**更新前に[リスクの詳細と純正OTA手順](docs/FIRMWARE.ja.md)を読んでください。** PC版v8はBootloader V1.1の1台でPC直結・純正OTA更新、新ID認識とゲーム動作を確認済みです。[v8実機記録](docs/validation/usb-cdc-identity.json)を参照してください。同じファイルを維持する単体版v3の確認は[以前のOTA記録](docs/validation/vendor-ota-banner.json)に残しています。
 
-**完全単体ワイド版の開発ブランチです。** mini-wide v3は**240×135液晶全体・横の画角約106度**で、自然な比率を保ち、HUDを再配置します。電源だけでの起動・全幅表示・HUD・本体操作・滑らかな動作をユーザー確認済みです。素材はすべて内蔵し、PCや素材サーバーは不要です。机上検証と更新ファイルの検査に加え、純正OTAツールでの更新成功・再起動も確認しました。[ビルド・更新ファイル・操作（英語）](standalone/README.md)を参照してください。`main`にはまだマージしていません。
+**完全単体ワイドミニ版もあります。** mini-wide v3は**240×135液晶全体・横の画角約106度**で、自然な比率を保ち、HUDを再配置します。電源だけでの起動・全幅表示・HUD・本体操作・滑らかな動作をユーザー確認済みです。素材はすべて内蔵し、PCや素材サーバーは不要です。机上検証と更新ファイルの検査に加え、純正OTAツールでの更新成功・再起動も確認しました。[ビルド・更新ファイル・操作（英語）](standalone/README.md)を参照してください。`main`にはまだマージしていません。
 
 **KOWSI KWS-X1の本体でDOOMが動きました。** 完全単体ミニ版は素材を内蔵フラッシュに収め、HC32F460でゲーム処理と描画を行います。**プレイ中は電源だけで動き、PCや素材サーバーは不要です。** ワイド版の電源のみでの起動・表示・本体操作を、Bootloader V1.1の実機1台で確認しました。
 

@@ -8,6 +8,7 @@ import struct
 import time
 import zlib
 from block_codec import encode
+import usb_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK_SIZE = 2_802_000
@@ -88,8 +89,17 @@ def frame_stats(packet, elapsed):
         if result['rotation'] not in (0,180): raise ValueError('Invalid LCD orientation')
     return result
 
+def validate_port(port_name, version):
+    """Recheck the selected COM port before any application bytes are sent."""
+    from serial.tools import list_ports
+    matches = [p for p in list_ports.comports() if p.device and p.device.casefold()==port_name.casefold()]
+    if len(matches)!=1 or not usb_identity.supports(usb_identity.protocol(matches[0]),version):
+        raise ValueError('Selected COM port is not the requested KWS-X1 DOOM application')
+
+
 def serve(port_name, data, version, stats_path, *, control=None,on_frame=None,on_image=None,on_connected=None,on_activity=None,stop=None):
     import serial
+    validate_port(port_name,version)
     # CDC ignores the baud rate. This serves data only and has no flash commands.
     with serial.Serial(port_name, 115200, timeout=30, write_timeout=10) as port:
         # Windows may consume the device's first greeting before COM open.
@@ -141,22 +151,24 @@ def find_controller_port(wait_seconds,exact_port=None):
     """Discover only supported PC-control applications; never probe an old app."""
     from serial.tools import list_ports
     deadline=time.monotonic()+wait_seconds
-    identities={'KWSX1DOOM04':4,'KWSX1DOOM05':5}
     while True:
-        matches=[(p.device,identities[p.serial_number]) for p in list_ports.comports()
-                 if p.device and p.vid==0xc0de and p.pid==0xd00d and p.serial_number in identities
-                 and (exact_port is None or p.device.casefold()==exact_port.casefold())]
+        matches=[]
+        for p in list_ports.comports():
+            if not p.device or exact_port is not None and p.device.casefold()!=exact_port.casefold(): continue
+            version=usb_identity.protocol(p)
+            if version in (4,5): matches.append((p.device,version))
         if len(matches)==1: return matches[0]
         if len(matches)>1: raise ValueError('Multiple DOOM devices; select an exact --usb-port')
         if time.monotonic()>=deadline: raise TimeoutError('KWS-X1 v4/v5 USB port did not appear')
         time.sleep(.25)
 
-def find_port(wait_seconds,version=3):
+def find_port(wait_seconds,version=3,exact_port=None):
     from serial.tools import list_ports
     deadline = time.monotonic() + wait_seconds
     while True:
         matches = [p.device for p in list_ports.comports()
-                   if p.device and p.vid == 0xc0de and p.pid == 0xd00d and p.serial_number == ({4:'KWSX1DOOM04',5:'KWSX1DOOM05'}.get(version,'KWSX1DOOM01'))]
+                   if p.device and (exact_port is None or p.device.casefold()==exact_port.casefold())
+                   and usb_identity.supports(usb_identity.protocol(p),version)]
         if len(matches) == 1:
             print(f'Found KWS-X1 DOOM on {matches[0]}', flush=True)
             return matches[0]
@@ -182,7 +194,7 @@ def main():
         return
     if not args.port and not args.auto:
         parser.error('--port or --auto is required unless --check is used')
-    serve(args.port or find_port(args.wait,args.version), data,args.version,args.stats)
+    serve(find_port(args.wait,args.version,args.port), data,args.version,args.stats)
 
 if __name__ == '__main__':
     main()
