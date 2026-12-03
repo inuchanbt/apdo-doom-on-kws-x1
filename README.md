@@ -1,5 +1,7 @@
 # APDO — DOOM on KWS-X1
 
+> Part of the [APDO DOOM series](https://pd240lab.com/apdo-doom/kws-x1/) — DOOM on USB testers, by [PD240 Lab](https://pd240lab.com).
+
 [English](README.md) · [日本語](README.ja.md)
 
 **PC release v8 — shared USB identity (2026-11-11):** the PC variant now uses shared CDC ID `16c0:05e1` with complete manufacturer/product matching, following the same shared-ID policy as T3P/KM003C. Update firmware and PC server together; the new server also supports known legacy builds. The new identity was installed through the original vendor OTA tool and confirmed on one directly connected Bootloader V1.1 unit: enumeration, display, physical/PC controls, preview and rotation pass, with no user-perceived slowdown. The standalone mini image is unchanged; older release files remain available as historical versions. See [USB identity and migration](docs/USB-IDENTITY.md).
